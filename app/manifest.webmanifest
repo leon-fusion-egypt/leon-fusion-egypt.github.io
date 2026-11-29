@@ -1,0 +1,13 @@
+{
+  "name": "Leon Fusion — تسعيرة التشطيب",
+  "short_name": "Leon Fusion",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#16294B",
+  "theme_color": "#16294B",
+  "icons": [
+    { "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
