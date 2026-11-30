@@ -90,7 +90,7 @@ h2{font-size:15px;font-weight:700;color:#16294B}
   <button class="btn btn-gold" onclick="go('v-form')">اطلب التسعيرة</button>
   <button class="btn btn-navy" onclick="go('v-services')">شوف خدماتنا</button>
   <div style="display:flex;gap:8px">
-    <button class="btn btn-ghost" style="flex:1" onclick="go('v-track')">تابع طلبك</button>
+    <button class="btn btn-ghost" style="flex:1" onclick="openTrack()">تابع طلبك</button>
     <button class="btn btn-ghost" style="flex:1" onclick="go('v-contact')">تواصل معانا</button>
   </div>
   <div class="note">التطبيق مجاني بالكامل ومتاح ٢٤ ساعة</div>
@@ -148,17 +148,23 @@ h2{font-size:15px;font-weight:700;color:#16294B}
     <div style="margin-top:10px"><span class="statuschip">قيد المراجعة</span></div>
   </div>
   <div class="card"><span class="label">ملخص طلبك</span><div id="req-summary" class="muted" style="line-height:2"></div></div>
+  <div class="card" id="req-link-card" style="display:none">
+    <span class="label">رابطك الخاص — احفظه</span>
+    <div class="muted" style="line-height:1.9;font-size:11.5px;margin-bottom:8px">التسعيرة هتظهر على الرابط ده بس. متبعتوش لحد.</div>
+    <div id="req-link" dir="ltr" style="font-size:10.5px;word-break:break-all;color:#16294B;background:#f4f1ec;border-radius:8px;padding:8px;text-align:left"></div>
+    <button class="btn btn-navy" style="margin-top:8px" onclick="copyReqLink()">انسخ الرابط</button>
+  </div>
   <div class="note">المهندس حمادة بيراجع تفاصيل وحدتك وبيحسب التكلفة بنفسه،<br>وهيتواصل معاك على رقمك بأقرب وقت.<br>تقدر تتابع حالة طلبك في أي وقت برقم موبايلك.</div>
-  <button class="btn btn-gold" onclick="go('v-track')">تابع حالة طلبك</button>
+  <button class="btn btn-gold" onclick="openTrack()">تابع حالة طلبك</button>
   <button class="btn btn-ghost" onclick="go('v-home')">الرئيسية</button>
 </div>
 
 <div class="view" id="v-track">
   <h2>متابعة الطلب</h2>
-  <div class="card">
-    <div class="field" style="margin-bottom:0"><span class="label">رقم الموبايل اللي طلبت بيه</span><input id="t-phone" type="tel" placeholder="01xxxxxxxxx" style="direction:ltr;text-align:right"></div>
+  <div class="card" id="track-nolink">
+    <div class="muted" style="line-height:2">تسعيرتك بتظهر على رابط خاص بيك انت لوحدك، والمهندس حمادة بيبعتهولك على واتساب.<br>محدش يقدر يشوف سعرك غيرك.</div>
   </div>
-  <button class="btn btn-navy" id="btn-track" onclick="track()">استعلم</button>
+  <a class="btn btn-wa" id="track-wa-nolink" href="https://wa.me/201025909199?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B1%D8%A7%D8%A8%D8%B7%20%D8%AA%D8%B3%D8%B9%D9%8A%D8%B1%D8%AA%D9%8A" target="_blank" rel="noopener">اطلب رابط تسعيرتك</a>
   <div class="err" id="track-err"></div>
   <div id="track-result" style="display:none;flex-direction:column;gap:12px">
     <div class="card" style="text-align:center">
@@ -220,6 +226,11 @@ h2{font-size:15px;font-weight:700;color:#16294B}
   <h2>تفاصيل الطلب</h2>
   <div class="card" id="owd-body" style="line-height:2;font-size:13px"></div>
   <div class="card">
+    <span class="label">رابط العميل الخاص — ابعتهوله مع التسعيرة</span>
+    <div id="owd-link" dir="ltr" style="font-size:10px;word-break:break-all;color:#16294B;background:#f4f1ec;border-radius:8px;padding:8px;text-align:left">—</div>
+    <div class="muted" style="font-size:10.5px;margin-top:6px">العميل بيشوف سعره من الرابط ده بس. رقم الموبايل لوحده مش بيوصل لأي سعر.</div>
+  </div>
+  <div class="card">
     <span class="label">التكلفة اللي هتبعتها للعميل</span>
     <div class="field"><input id="owd-price" placeholder="مثال: ٧٢٠٬٠٠٠ جنيه — تسليم خلال ٤ شهور"></div>
     <div class="field"><input id="owd-note" placeholder="ملاحظة للعميل (اختياري)"></div>
@@ -261,21 +272,28 @@ function sendRequest(){
   fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(data)}).then(function(r){return r.json()}).then(function(res){
     if(res&&res.ok){
       document.getElementById('req-id').textContent=res.id;
+      if(res.token){TRACK_TOKEN=res.token;try{localStorage.setItem('lf_t',res.token);}catch(e){}
+        var lc=document.getElementById('req-link-card');if(lc)lc.style.display='block';
+        var le=document.getElementById('req-link');if(le)le.textContent=res.link||('https://leon-fusion-egypt.github.io/app/#t='+res.token);}
       document.getElementById('req-summary').innerHTML=(chosenService?chosenService+' — ':'')+data.unit_type+' '+data.area+' م² — '+data.finish_level+' — '+data.governorate+' ('+data.location+')<br>'+data.rooms+' غرف، '+data.baths+' حمام — '+data.unit_state+'<br>الاسم: '+data.name;
       try{var h=JSON.parse(localStorage.getItem('lf_reqs')||'[]');h.push({id:res.id,phone:phone});localStorage.setItem('lf_reqs',JSON.stringify(h));}catch(e){}
-      document.getElementById('t-phone').value=phone;
       go('v-success');
     }else{showErr('form-err','حصلت مشكلة في الإرسال. جرب تاني أو كلمنا واتساب.');}
     b.disabled=false;b.textContent='ابعت الطلب';
   }).catch(function(){showErr('form-err','مفيش اتصال بالإنترنت أو السيرفر مش متاح. جرب تاني.');b.disabled=false;b.textContent='ابعت الطلب';});
 }
-function track(){
-  var id='', phone=document.getElementById('t-phone').value.trim();
-  if(!phone){showErr('track-err','اكتب رقم الموبايل اللي طلبت بيه');return;}
+var TRACK_TOKEN='';
+function readToken(){
+  var m=String(location.href).match(/[?&#]t=([A-Za-z0-9]{16,})/);
+  if(m){try{localStorage.setItem('lf_t',m[1]);}catch(e){}return m[1];}
+  try{return localStorage.getItem('lf_t')||'';}catch(e){return '';}
+}
+function openTrack(){go('v-track');TRACK_TOKEN=readToken();if(TRACK_TOKEN){track(TRACK_TOKEN);}else{var r=document.getElementById('track-result');if(r)r.style.display='none';}}
+function track(tok){
+  var t = tok || TRACK_TOKEN || '';
+  if(!t){showErr('track-err','مفيش رابط معاك. اطلب رابط تسعيرتك من المهندس على واتساب.');return;}
   hideErr('track-err');
-  var b=document.getElementById('btn-track');b.disabled=true;b.innerHTML='<span class="spin"></span> بنستعلم...';
-  fetch(API_URL+'?action=status&id='+encodeURIComponent(id)+'&phone='+encodeURIComponent(phone)).then(function(r){return r.json()}).then(function(res){
-    b.disabled=false;b.textContent='استعلم';
+  fetch(API_URL+'?action=status&t='+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(res){
     if(res&&res.ok){
       document.getElementById('track-result').style.display='flex';
       document.getElementById('tr-id').textContent='رقم دورك: '+res.id;
@@ -284,8 +302,19 @@ function track(){
       var pc=byId('tr-price-card');
       if(pc){if(res.status==='تم التسعير'&&res.price){pc.style.display='block';var pr=byId('tr-price');if(pr)pr.textContent=res.price;var nt=byId('tr-note');if(nt)nt.textContent=res.note||'';}else{pc.style.display='none';}}
       document.getElementById('tr-wa').href=WA+'?text='+encodeURIComponent('أهلاً، معايا استفسار عن طلبي، رقم دوري '+res.id);
-    }else{showErr('track-err','ملقيناش طلب بالرقم ده. اتأكد من رقم الموبايل.');document.getElementById('track-result').style.display='none';}
-  }).catch(function(){b.disabled=false;b.textContent='استعلم';showErr('track-err','مفيش اتصال. جرب تاني.');});
+    }else{
+      document.getElementById('track-result').style.display='none';
+      showErr('track-err','الرابط ده مش صحيح أو مش بتاع طلب. اطلب الرابط من المهندس على واتساب.');
+    }
+  }).catch(function(){showErr('track-err','مفيش اتصال. جرب تاني.');});
+}
+function copyReqLink(){
+  var el=document.getElementById('req-link');
+  var txt=el?el.textContent:'';
+  if(!txt)return;
+  try{navigator.clipboard.writeText(txt);}catch(e){}
+  el.style.background='#e8f5e9';
+  setTimeout(function(){el.style.background='#f4f1ec';},900);
 }
 function sendMessage(){
   var name=document.getElementById('c-name').value.trim(),phone=document.getElementById('c-phone').value.trim(),text=document.getElementById('c-text').value.trim();
@@ -374,6 +403,9 @@ function openOwnerReq(i){
     + 'الغرف: '+esc(r.rooms)+' — الحمامات: '+esc(r.baths)+'<br>'
     + (r.notes ? 'ملاحظات: '+esc(r.notes)+'<br>' : '')
     + 'الحالة الحالية: <b>'+esc(r.status)+'</b>';
+  var lk=r.link||('https://leon-fusion-egypt.github.io/app/#t='+(r.token||''));
+  var lb=document.getElementById('owd-link');
+  if(lb){lb.textContent = r.token ? lk : 'هيتولد أول ما تفتح قائمة الطلبات من جديد';}
   document.getElementById('owd-price').value = r.price || '';
   document.getElementById('owd-note').value = r.note || '';
   document.getElementById('owd-done').style.display='none';
