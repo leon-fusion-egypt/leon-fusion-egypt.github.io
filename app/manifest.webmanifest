@@ -3,7 +3,7 @@
   "short_name": "Leon Fusion",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "./",
+  "start_url": "/app/",
   "display": "standalone",
   "background_color": "#16294B",
   "theme_color": "#16294B",
