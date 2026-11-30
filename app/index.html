@@ -6,6 +6,11 @@
 <meta name="theme-color" content="#16294B">
 <title>Leon Fusion — اطلب تسعيرة تشطيبك</title>
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Leon Fusion">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
@@ -133,6 +138,7 @@ h2{font-size:15px;font-weight:700;color:#16294B}
       <div class="field" style="margin-bottom:0"><span class="label">رقم الموبايل (واتساب)</span><input id="f-phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" style="direction:ltr;text-align:right"></div>
     </div>
     <div class="note">بيوصل طلبك بالتفاصيل للمهندس حمادة أشرف مباشرة،<br>وهو اللي بيحسب التكلفة بنفسه ويرد عليك.</div>
+    <div class="note" style="font-size:10.5px;line-height:1.7;color:#8a7f72">الخصوصية: بياناتك (الاسم والرقم وتفاصيل الوحدة) بتتبعت لشركة Leon Fusion بس عشان نرد عليك بالتسعيرة، وبتتخزن على خدمات Google اللي بنستقبل بيها الطلبات، ومش بنشاركها مع أي جهة تانية. السعر بيظهر ليك أنت بس من رابطك الخاص، والتطبيق بيحفظ الرابط ده على جهازك عشان تتابع طلبك.</div>
     <div style="display:flex;gap:8px"><button class="btn btn-ghost" style="flex:1" onclick="nextStep(2)">رجوع</button><button class="btn btn-gold" style="flex:1" id="btn-send" onclick="sendRequest()">ابعت الطلب</button></div>
   </div>
 </div>
@@ -195,15 +201,14 @@ h2{font-size:15px;font-weight:700;color:#16294B}
   </div>
   <button class="btn btn-ghost" onclick="go('v-home')">رجوع</button>
   <div class="note">Leon Fusion Design &amp; Decor — خدمة العملاء متاحة ٢٤ ساعة</div>
-  <div class="note" style="margin-top:4px"><a href="#" onclick="openOwner();return false" style="color:#b7ab9c;font-size:10px">دخول المهندس</a></div>
-</div>
+  </div>
 
 
 <div class="view" id="v-owner-login">
   <h2>لوحة المهندس — دخول</h2>
   <div class="card">
     <span class="label">مفتاح الدخول</span>
-    <div class="note" style="text-align:right;margin-bottom:6px">أول مرة تدخل؟ اكتب مفتاح جديد من عندك وهيتضبط ويتحفظ. مكتبهوش في أي شات.</div>
+    <div class="note" style="text-align:right;margin-bottom:6px">اكتب مفتاح المهندس. الجهاز بيفتكر جلسة الدخول مش المفتاح نفسه، وتقدر تخرج منها في أي وقت.</div>
     <div class="field"><input id="ow-key" type="password" placeholder="مفتاح المهندس" style="direction:ltr;text-align:left"></div>
     <button class="btn btn-navy" onclick="ownerLogin()">دخول</button>
     <div class="err" id="ow-err"></div>
@@ -219,6 +224,13 @@ h2{font-size:15px;font-weight:700;color:#16294B}
   <div id="ow-stats" style="display:flex;gap:8px;margin:10px 0"></div>
   <div id="ow-list"></div>
   <button class="btn btn-ghost" onclick="go('v-home')">رجوع</button>
+  <div class="card" style="margin-top:10px">
+    <span class="label">تغيير مفتاح الدخول (٨ حروف أو أرقام على الأقل)</span>
+    <div class="field"><input id="ck-old" type="password" placeholder="المفتاح الحالي" autocomplete="off" style="direction:ltr;text-align:left"></div>
+    <div class="field"><input id="ck-new" type="password" placeholder="المفتاح الجديد" autocomplete="off" style="direction:ltr;text-align:left"></div>
+    <button class="btn btn-navy" onclick="changeKey()">غيّر المفتاح</button>
+    <div class="err" id="ck-msg" style="display:none"></div>
+  </div>
   <button class="btn btn-ghost" style="border-color:#c9bfb0;color:#8a7f72;font-size:12px" onclick="ownerLogout()">تسجيل خروج من الجهاز ده</button>
 </div>
 
@@ -325,39 +337,63 @@ function sendMessage(){
     document.getElementById('c-text').value='';
   }).catch(function(){b.disabled=false;b.textContent='ابعت الرسالة';alert('حصلت مشكلة. جرب تاني.');});
 }
-if(location.hash==='#owner'){try{openOwner();}catch(e){}}if(window.__hideSplash){window.addEventListener('load',function(){setTimeout(window.__hideSplash,900);});}
+if(window.__hideSplash){window.addEventListener('load',function(){setTimeout(window.__hideSplash,900);});}
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){});}
 
 var OW_KEY = '';
 var OW_REQS = [];
 var OW_CUR = null;
-function openOwner(){var k='';try{k=localStorage.getItem('lf_ow')||'';}catch(e){}if(k){OW_KEY=k;loadOwner(false);}else{go('v-owner-login');}}
-function ownerLogout(){try{localStorage.removeItem('lf_ow');}catch(e){}OW_KEY='';OW_REQS=[];go('v-home');}
+var OW_SESSION='';
+function owPost(o){return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(o)}).then(function(r){return r.json()});}
+function openOwner(){
+  var s='',old='';
+  try{s=localStorage.getItem('lf_os')||'';old=localStorage.getItem('lf_ow')||'';}catch(e){}
+  if(s){OW_SESSION=s;loadOwner(false);return;}
+  if(old){
+    owPost({action:'login',key:old}).then(function(res){
+      try{localStorage.removeItem('lf_ow');}catch(e){}
+      if(res&&res.ok&&res.session){OW_SESSION=res.session;try{localStorage.setItem('lf_os',res.session);}catch(e){}loadOwner(false);}
+      else{go('v-owner-login');}
+    }).catch(function(){go('v-owner-login');});
+    return;
+  }
+  go('v-owner-login');
+}
+function ownerLogout(){
+  var s=OW_SESSION;
+  try{localStorage.removeItem('lf_os');localStorage.removeItem('lf_ow');}catch(e){}
+  OW_SESSION='';OW_REQS=[];
+  if(s){owPost({action:'logout',s:s}).catch(function(){});}
+  go('v-owner-login');
+}
 function ownerLogin(){
-  var k = document.getElementById('ow-key').value.trim();
+  var k=document.getElementById('ow-key').value.trim();
   if(!k){showErr('ow-err','اكتب مفتاح الدخول');return;}
-  if(k.length<4){showErr('ow-err','المفتاح لازم يكون ٤ حروف أو أرقام على الأقل');return;}
-  OW_KEY = k;
-  fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'login',key:OW_KEY})})
-  .then(function(r){return r.json()}).then(function(res){
-    if(res.ok){
-      if(res.setup){alert('تم ضبط مفتاح الدخول بتاعك. افتكره كويس — ميتخزنش في أي شات.');}
-      try{localStorage.setItem('lf_ow',k);}catch(e){}
-      loadOwner(true);
-    }
-    else if(res.err==='setup'){showErr('ow-err','أول مرة تدخل: اكتب مفتاح جديد من عندك وهيتضبط');}
-    else if(res.err==='setup_short'){showErr('ow-err','المفتاح لازم يكون ٤ حروف أو أرقام على الأقل');}
-    else showErr('ow-err','مفتاح غير صحيح');
+  hideErr('ow-err');
+  owPost({action:'login',key:k}).then(function(res){
+    document.getElementById('ow-key').value='';
+    if(res&&res.ok&&res.session){OW_SESSION=res.session;try{localStorage.setItem('lf_os',res.session);}catch(e){}loadOwner(true);}
+    else{showErr('ow-err',(res&&res.err&&res.err!=='setup'&&res.err!=='unknown')?res.err:'مفتاح غير صحيح');}
   }).catch(function(){showErr('ow-err','مشكلة في الاتصال، جرب تاني');});
 }
 function loadOwner(first){
-  fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'list',key:OW_KEY})})
-  .then(function(r){return r.json()}).then(function(res){
-    if(!res.ok){try{localStorage.removeItem('lf_ow');}catch(e){}go('v-owner-login');if(first){showErr('ow-err',res.err||'مفتاح غير صحيح');}return;}
-    OW_REQS = res.requests || [];
+  owPost({action:'list',s:OW_SESSION}).then(function(res){
+    if(!res||!res.ok){try{localStorage.removeItem('lf_os');}catch(e){}OW_SESSION='';go('v-owner-login');if(first){showErr('ow-err','الجلسة خلصت، ادخل بالمفتاح تاني');}return;}
+    OW_REQS=res.requests||[];
     renderOwner();
     go('v-owner');
   }).catch(function(){if(first)showErr('ow-err','مشكلة في الاتصال، جرب تاني');});
+}
+function changeKey(){
+  var o=document.getElementById('ck-old').value.trim(),n=document.getElementById('ck-new').value.trim();
+  var m=document.getElementById('ck-msg');m.style.display='block';m.style.color='#b3261e';
+  if(n.length<8){m.textContent='المفتاح الجديد لازم يكون ٨ حروف أو أرقام على الأقل';return;}
+  owPost({action:'change_key',s:OW_SESSION,old_key:o,new_key:n}).then(function(res){
+    if(res&&res.ok){document.getElementById('ck-old').value='';document.getElementById('ck-new').value='';
+      try{localStorage.removeItem('lf_os');}catch(e){}OW_SESSION='';
+      m.style.color='#2e7d32';m.textContent='تم تغيير المفتاح. ادخل بالمفتاح الجديد.';setTimeout(function(){go('v-owner-login');},1200);}
+    else{m.textContent=(res&&res.err&&res.err!=='expired')?res.err:'الجلسة خلصت، ادخل تاني';}
+  }).catch(function(){m.textContent='مشكلة في الاتصال، جرب تاني';});
 }
 function renderOwner(){
   var fresh=0, review=0, done=0;
@@ -417,11 +453,11 @@ function sendPrice(){
   var n = document.getElementById('owd-note').value.trim();
   if(!p){showErr('owd-err','اكتب التكلفة الأول');return;}
   var b = document.getElementById('btn-send-price'); b.disabled=true; b.textContent='بيحصل الإرسال...';
-  fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'price',key:OW_KEY,id:OW_CUR.id,price:p,note:n})})
+  fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'price',s:OW_SESSION,id:OW_CUR.id,price:p,note:n})})
   .then(function(r){return r.json()}).then(function(res){
     b.disabled=false; b.textContent='ابعت التسعيرة للعميل';
     if(res.ok){document.getElementById('owd-done').style.display='block';OW_CUR.status='تم التسعير';OW_CUR.price=p;OW_CUR.note=n;}
-    else showErr('owd-err',res.err||'حصل خطأ، جرب تاني');
+    else if(res.err==='expired'){showErr('owd-err','الجلسة خلصت. ارجع ادخل بالمفتاح تاني.');}else showErr('owd-err',res.err||'حصل خطأ، جرب تاني');
   }).catch(function(){b.disabled=false;b.textContent='ابعت التسعيرة للعميل';showErr('owd-err','مشكلة في الاتصال، جرب تاني');});
 }
 
