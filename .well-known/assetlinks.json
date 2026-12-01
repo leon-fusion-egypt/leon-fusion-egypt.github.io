@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.leonfusion.app",
+    "sha256_cert_fingerprints": ["08:3E:2A:19:26:4F:99:C6:F9:FA:47:00:F9:D3:76:AC:00:D2:2F:AB:08:6D:1C:0D:97:A2:B1:35:73:A7:43:6E"]
+  }
+}]
