@@ -223,6 +223,7 @@ h2{font-size:15px;font-weight:700;color:#16294B}
     <h2 style="margin:0">لوحة المهندس حمادة</h2>
     <button class="btn btn-ghost" style="width:auto;padding:8px 16px;font-size:12px" onclick="loadOwner()">تحديث</button>
   </div>
+  <div class="err" id="ow-weak" style="display:none;margin:8px 0">مفتاح الدخول الحالي ضعيف (أقل من ٨). غيّره من الكارت اللي تحت الأول، وبعدها هتشوف الطلبات.</div>
   <div id="ow-stats" style="display:flex;gap:8px;margin:10px 0"></div>
   <div id="ow-list"></div>
   <button class="btn btn-ghost" onclick="go('v-home')">رجوع</button>
@@ -380,6 +381,9 @@ function ownerLogin(){
 }
 function loadOwner(first){
   owPost({action:'list',s:OW_SESSION}).then(function(res){
+    var wk=document.getElementById('ow-weak');
+    if(res&&res.err==='weakkey'){OW_REQS=[];renderOwner();if(wk)wk.style.display='block';go('v-owner');return;}
+    if(wk)wk.style.display='none';
     if(!res||!res.ok){try{localStorage.removeItem('lf_os');}catch(e){}OW_SESSION='';go('v-owner-login');if(first){showErr('ow-err','الجلسة خلصت، ادخل بالمفتاح تاني');}return;}
     OW_REQS=res.requests||[];
     renderOwner();
