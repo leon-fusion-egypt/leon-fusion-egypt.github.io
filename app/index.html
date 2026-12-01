@@ -222,7 +222,7 @@ html[dir=ltr] #f-phone{direction:ltr;text-align:left}
     </div>
     <div class="card" id="tr-price-card" style="display:none;text-align:center;border:1.5px solid #C9A227">
       <span class="label" style="color:#16294B;font-weight:800">رد الفريق</span>
-      <div style="margin:6px 0 10px"><span class="statuschip done">تم الرد على طلبك</span></div>
+      <div style="height:6px"></div>
       <span class="label">السعر</span>
       <div id="tr-price" style="font-size:20px;font-weight:800;color:#16294B;line-height:1.8"></div>
       <div id="tr-insp-box" style="display:none;margin-top:10px;text-align:right"><span class="label">المعاينة</span><div id="tr-insp" style="line-height:1.9;font-size:14px;font-weight:700;color:#16294B"></div></div>
@@ -381,7 +381,7 @@ function track(tok){
   hideErr('track-err');
   fetch(API_URL+'?action=status&t='+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(res){
     if(res&&res.ok){
-      document.getElementById('track-result').style.display='flex';
+      document.getElementById('track-result').style.display='flex';var nl=document.getElementById('track-nolink'),nw=document.getElementById('track-wa-nolink');if(nl)nl.style.display='none';if(nw)nw.style.display='none';
       document.getElementById('tr-id').textContent='رقم دورك: '+res.id;
       var byId=function(i){return document.getElementById(i);};
       var st=byId('tr-status');if(st){st.textContent=(res.status==='تم التسعير'&&res.price)?'تم الرد على طلبك':res.status;st.className='statuschip'+(res.status==='تم التسعير'?' done':'');}
