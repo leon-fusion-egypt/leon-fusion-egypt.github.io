@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#16294B">
-<title>Leon Fusion — اطلب تسعيرة تشطيبك</title>
+<title>ليون فيوجن — اطلب تسعيرة تشطيبك</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Leon Fusion">
+<meta name="apple-mobile-web-app-title" content="ليون فيوجن">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
@@ -119,18 +119,18 @@ h2{font-size:15px;font-weight:700;color:#16294B}
   <div class="err" id="form-err"></div>
   <div id="step1">
     <div class="card"><span class="label">المساحة بالمتر المربع</span><input id="f-area" type="number" inputmode="numeric" placeholder="مثال: 120" style="direction:ltr;text-align:center;font-size:20px;font-weight:800"></div>
-    <div class="card"><span class="label">نوع الوحدة</span><div class="chips" data-field="unit_type"><div class="chip on">شقة</div><div class="chip">فيلا</div><div class="chip">دوبلكس</div><div class="chip">محل / مكتب</div></div></div>
+    <div class="card"><span class="label">نوع الوحدة</span><div class="chips" data-field="unit_type"><div class="chip on">شقة</div><div class="chip">فيلا</div><div class="chip">دوبلكس</div><div class="chip">محل / مكتب</div><div class="chip">جامعة</div><div class="chip">جدارية</div><div class="chip">واجهة مبنى</div></div></div>
     <div class="card"><span class="label">المحافظة</span><div class="chips" data-field="governorate"><div class="chip on">القاهرة</div><div class="chip">الجيزة</div><div class="chip">العبور</div><div class="chip">الإسكندرية</div><div class="chip">المنيا</div></div></div>
     <div class="card"><span class="label">منطقة الوحدة</span><input id="f-location" placeholder="مثال: التجمع الخامس"></div>
     <div class="card"><span class="label">حالة الوحدة الحالية</span><div class="chips" data-field="unit_state"><div class="chip on">على الطوب الأحمر</div><div class="chip">نصف تشطيب</div><div class="chip">تجديد قديم</div></div></div>
-    <button class="btn btn-navy" onclick="nextStep(2)">التالي</button>
+    <button class="btn btn-navy" onclick="history.back()">التالي</button>
   </div>
   <div id="step2" style="display:none">
     <div class="card"><span class="label">مستوى التشطيب المطلوب</span><div class="chips" data-field="finish_level"><div class="chip">نص تشطيب</div><div class="chip on">سوبر لوكس</div><div class="chip">ألترا لوكس</div><div class="chip">مش متأكد</div></div></div>
     <div class="card"><span class="label">عدد الغرف</span><div class="chips" data-field="rooms"><div class="chip">١</div><div class="chip">٢</div><div class="chip on">٣</div><div class="chip">٤+</div></div></div>
     <div class="card"><span class="label">عدد الحمامات</span><div class="chips" data-field="baths"><div class="chip">١</div><div class="chip on">٢</div><div class="chip">٣+</div></div></div>
     <div class="card"><span class="label">تفاصيل إضافية عن الوحدة (اختياري)</span><textarea id="f-notes" rows="3" placeholder="مثال: الدور التالت، فيه بلكونتين، عايز جبس بورد في الرسيبشن"></textarea></div>
-    <div style="display:flex;gap:8px"><button class="btn btn-ghost" style="flex:1" onclick="nextStep(1)">رجوع</button><button class="btn btn-navy" style="flex:1" onclick="nextStep(3)">التالي</button></div>
+    <div style="display:flex;gap:8px"><button class="btn btn-ghost" style="flex:1" onclick="history.back()">رجوع</button><button class="btn btn-navy" style="flex:1" onclick="nextStep(3)">التالي</button></div>
   </div>
   <div id="step3" style="display:none">
     <div class="card">
@@ -139,7 +139,7 @@ h2{font-size:15px;font-weight:700;color:#16294B}
     </div>
     <div class="note">بيوصل طلبك بالتفاصيل للمهندس حمادة أشرف مباشرة،<br>وهو اللي بيحسب التكلفة بنفسه ويرد عليك.</div>
     <div class="note" style="font-size:10.5px;line-height:1.7;color:#8a7f72">الخصوصية: بياناتك (الاسم والرقم وتفاصيل الوحدة) بتتبعت لشركة Leon Fusion بس عشان نرد عليك بالتسعيرة، وبتتخزن على خدمات Google اللي بنستقبل بيها الطلبات، ومش بنشاركها مع أي جهة تانية. السعر بيظهر ليك أنت بس من رابطك الخاص، والتطبيق بيحفظ الرابط ده على جهازك عشان تتابع طلبك.</div>
-    <div style="display:flex;gap:8px"><button class="btn btn-ghost" style="flex:1" onclick="nextStep(2)">رجوع</button><button class="btn btn-gold" style="flex:1" id="btn-send" onclick="sendRequest()">ابعت الطلب</button></div>
+    <div style="display:flex;gap:8px"><button class="btn btn-ghost" style="flex:1" onclick="history.back()">رجوع</button><button class="btn btn-gold" style="flex:1" id="btn-send" onclick="sendRequest()">ابعت الطلب</button></div>
   </div>
 </div>
 
@@ -259,17 +259,24 @@ h2{font-size:15px;font-weight:700;color:#16294B}
 var API_URL = 'https://script.google.com/macros/s/AKfycbx3AhtZSNEoXlKhU-ccrFpnuytu3p15Arcnjw7pMCHv9mFjaCcdc4mcwvKr9v949vdLQQ/exec';
 var WA = 'https://wa.me/201025909199';
 var chosenService = '';
-function go(id){document.querySelectorAll('.view').forEach(function(v){v.classList.remove('on')});document.getElementById(id).classList.add('on');window.scrollTo(0,0);}
-function startRequest(name){chosenService=name;go('v-form');}
-document.querySelectorAll('.chips').forEach(function(g){g.addEventListener('click',function(e){if(e.target.classList.contains('chip')){g.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on')});e.target.classList.add('on');}});});
-function val(field){var c=document.querySelector('.chips[data-field="'+field+'"] .chip.on');return c?c.textContent.trim():'';}
+var CUR_VIEW='v-home',CUR_STEP=1;
+function showView(id){document.querySelectorAll('.view').forEach(function(v){v.classList.remove('on')});var el=document.getElementById(id);if(el)el.classList.add('on');window.scrollTo(0,0);}
+function go(id){CUR_VIEW=id;showView(id);try{history.pushState({v:id,s:CUR_STEP},'');}catch(e){}}
+function applyStep(n){[1,2,3].forEach(function(i){document.getElementById('step'+i).style.display=i===n?'':'none';document.getElementById('sb'+i).className=i<=n?'on':'';});document.getElementById('form-title').textContent=n===1?'بيانات الوحدة — خطوة ١ من ٣':(n===2?'تفاصيل التشطيب — خطوة ٢ من ٣':'بيانات التواصل — خطوة ٣ من ٣');}
+function startRequest(name){chosenService=name;CUR_STEP=1;applyStep(1);go('v-form');}
 function nextStep(n){
   if(n===2){var a=document.getElementById('f-area').value.trim();if(!a||+a<=0){showErr('form-err','اكتب مساحة الوحدة الأول');return;}if(!document.getElementById('f-location').value.trim()){showErr('form-err','اكتب منطقة الوحدة');return;}}
   if(n===3){}
   hideErr('form-err');
-  [1,2,3].forEach(function(i){document.getElementById('step'+i).style.display=i===n?'':'none';document.getElementById('sb'+i).className=i<=n?'on':'';});
-  document.getElementById('form-title').textContent=n===1?'بيانات الوحدة — خطوة ١ من ٣':(n===2?'تفاصيل التشطيب — خطوة ٢ من ٣':'بيانات التواصل — خطوة ٣ من ٣');
+  applyStep(n);
+  CUR_STEP=n;try{history.pushState({v:'v-form',s:n},'');}catch(e){}
 }
+window.addEventListener('popstate',function(e){var st=(e&&e.state)||{v:'v-home',s:1};CUR_VIEW=st.v;CUR_STEP=st.s||1;if(st.v==='v-form'){applyStep(CUR_STEP);}showView(CUR_VIEW);});
+try{history.replaceState({v:'v-home',s:1},'');}catch(e){}
+
+document.querySelectorAll('.chips').forEach(function(g){g.addEventListener('click',function(e){if(e.target.classList.contains('chip')){g.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on')});e.target.classList.add('on');}});});
+function val(field){var c=document.querySelector('.chips[data-field="'+field+'"] .chip.on');return c?c.textContent.trim():'';}
+
 function showErr(id,m){var e=document.getElementById(id);e.textContent=m;e.style.display='block';}
 function hideErr(id){document.getElementById(id).style.display='none';}
 function sendRequest(){
