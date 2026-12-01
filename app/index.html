@@ -199,7 +199,7 @@ html[dir=ltr] #f-phone{direction:ltr;text-align:left}
   <div class="card"><span class="label">ملخص طلبك</span><div id="req-summary" class="muted" style="line-height:2"></div></div>
   <div class="card" id="req-link-card" style="display:none">
     <span class="label">رابطك الخاص — احفظه</span>
-    <div class="muted" style="line-height:1.9;font-size:11.5px;margin-bottom:8px">التسعيرة هتظهر على الرابط ده بس. متبعتوش لحد.</div>
+    <div class="muted" style="line-height:1.9;font-size:11.5px;margin-bottom:8px">رد الفريق هيظهر هنا في التطبيق وعلى الرابط ده بس. متبعتوش لحد.</div>
     <div id="req-link" dir="ltr" style="font-size:10.5px;word-break:break-all;color:#16294B;background:#f4f1ec;border-radius:8px;padding:8px;text-align:left"></div>
     <button class="btn btn-navy" style="margin-top:8px" onclick="copyReqLink()">انسخ الرابط</button>
   </div>
@@ -211,7 +211,7 @@ html[dir=ltr] #f-phone{direction:ltr;text-align:left}
 <div class="view" id="v-track">
   <h2>متابعة الطلب</h2>
   <div class="card" id="track-nolink">
-    <div class="muted" style="line-height:2">تسعيرتك بتظهر على رابط خاص بيك انت لوحدك، والمهندس حمادة بيبعتهولك على واتساب.<br>محدش يقدر يشوف سعرك غيرك.</div>
+    <div class="muted" style="line-height:2">رد الفريق (السعر والمعاينة والشروط) بيظهر هنا في التطبيق على طلبك انت لوحدك.<br>محدش يقدر يشوف سعرك غيرك.</div>
   </div>
   <a class="btn btn-wa" id="track-wa-nolink" href="https://wa.me/201025909199?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B1%D8%A7%D8%A8%D8%B7%20%D8%AA%D8%B3%D8%B9%D9%8A%D8%B1%D8%AA%D9%8A" target="_blank" rel="noopener">اطلب رابط تسعيرتك</a>
   <div class="err" id="track-err"></div>
@@ -220,12 +220,16 @@ html[dir=ltr] #f-phone{direction:ltr;text-align:left}
       <div class="muted">حالة الطلب <b id="tr-id"></b></div>
       <div style="margin-top:8px"><span class="statuschip" id="tr-status"></span></div>
     </div>
-    <div class="card" id="tr-price-card" style="display:none;text-align:center">
-      <span class="label">التسعيرة من المهندس حمادة</span>
+    <div class="card" id="tr-price-card" style="display:none;text-align:center;border:1.5px solid #C9A227">
+      <span class="label" style="color:#16294B;font-weight:800">رد الفريق</span>
+      <div style="margin:6px 0 10px"><span class="statuschip done">تم الرد على طلبك</span></div>
+      <span class="label">السعر</span>
       <div id="tr-price" style="font-size:20px;font-weight:800;color:#16294B;line-height:1.8"></div>
-      <div id="tr-note" class="muted" style="margin-top:6px"></div>
+      <div id="tr-insp-box" style="display:none;margin-top:10px;text-align:right"><span class="label">المعاينة</span><div id="tr-insp" style="line-height:1.9;font-size:14px;font-weight:700;color:#16294B"></div></div>
+      <div id="tr-terms-box" style="display:none;margin-top:10px;text-align:right"><span class="label">الشروط</span><div id="tr-terms" class="muted" style="line-height:1.9;white-space:pre-line"></div></div>
+      <div id="tr-note" class="muted" style="margin-top:10px;line-height:1.9;white-space:pre-line"></div>
     </div>
-    <a class="btn btn-wa" id="tr-wa" target="_blank" rel="noopener">كلمنا على واتساب</a>
+    <a class="btn btn-wa" id="tr-wa" target="_blank" rel="noopener">تواصل معانا على واتساب (اختياري)</a>
   </div>
   <button class="btn btn-ghost" onclick="go('v-home')">رجوع</button>
 </div>
@@ -370,6 +374,7 @@ function readToken(){
   try{return localStorage.getItem('lf_t')||'';}catch(e){return '';}
 }
 function openTrack(){go('v-track');TRACK_TOKEN=readToken();if(TRACK_TOKEN){track(TRACK_TOKEN);}else{var r=document.getElementById('track-result');if(r)r.style.display='none';}}
+function parseReply(t){var o={insp:'',terms:'',note:''},cur='note',nl=[];String(t).split(/\r?\n/).forEach(function(l){var m=l.match(/^\s*(المعاينة|الشروط|ملاحظة)\s*:\s*(.*)$/);if(m){cur=m[1]==='المعاينة'?'insp':(m[1]==='الشروط'?'terms':'note');o[cur]=o[cur]?o[cur]+'\n'+m[2]:m[2];}else if(l.trim()){o[cur]=o[cur]?o[cur]+'\n'+l.trim():l.trim();}});return o;}
 function track(tok){
   var t = tok || TRACK_TOKEN || '';
   if(!t){showErr('track-err','مفيش رابط معاك. اطلب رابط تسعيرتك من المهندس على واتساب.');return;}
@@ -379,9 +384,9 @@ function track(tok){
       document.getElementById('track-result').style.display='flex';
       document.getElementById('tr-id').textContent='رقم دورك: '+res.id;
       var byId=function(i){return document.getElementById(i);};
-      var st=byId('tr-status');if(st){st.textContent=res.status;st.className='statuschip'+(res.status==='تم التسعير'?' done':'');}
+      var st=byId('tr-status');if(st){st.textContent=(res.status==='تم التسعير'&&res.price)?'تم الرد على طلبك':res.status;st.className='statuschip'+(res.status==='تم التسعير'?' done':'');}
       var pc=byId('tr-price-card');
-      if(pc){if(res.status==='تم التسعير'&&res.price){pc.style.display='block';var pr=byId('tr-price');if(pr)pr.textContent=res.price;var nt=byId('tr-note');if(nt)nt.textContent=res.note||'';}else{pc.style.display='none';}}
+      if(pc){if(res.status==='تم التسعير'&&res.price){pc.style.display='block';var pr=byId('tr-price');if(pr)pr.textContent=res.price;var q=parseReply(res.note||'');var ib=byId('tr-insp-box'),tb=byId('tr-terms-box');byId('tr-insp').textContent=q.insp;ib.style.display=q.insp?'block':'none';byId('tr-terms').textContent=q.terms;tb.style.display=q.terms?'block':'none';var nt=byId('tr-note');if(nt)nt.textContent=q.note;}else{pc.style.display='none';}}
       document.getElementById('tr-wa').href=WA+'?text='+encodeURIComponent(lfT('أهلاً، معايا استفسار عن طلبي، رقم دوري ')+res.id);
     }else{
       document.getElementById('track-result').style.display='none';
