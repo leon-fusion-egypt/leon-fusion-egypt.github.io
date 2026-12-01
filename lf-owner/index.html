@@ -57,6 +57,21 @@ h2{font-size:15px;font-weight:700;color:#16294B}
 #splash .nm{color:#fff;font-size:19px;font-weight:700;letter-spacing:1px}
 #splash .tg{color:#E9C464;font-size:11.5px;font-weight:600}
 .view button[onclick="go('v-home')"]{display:none}
+
+/* polish */
+body{-webkit-tap-highlight-color:transparent}
+.card{box-shadow:0 1px 2px rgba(22,41,75,.06),0 6px 18px rgba(22,41,75,.06)!important;border-radius:18px!important}
+.chip{transition:background .15s,border-color .15s,transform .1s;padding:9px 14px}
+.chip:active,.btn:active{transform:scale(.97)}
+.chip.on{box-shadow:0 0 0 1px #C9A227 inset}
+.btn{border-radius:14px;box-shadow:0 4px 12px rgba(22,41,75,.12);transition:transform .1s,box-shadow .15s}
+.btn-ghost{box-shadow:none}
+input,textarea{border-radius:12px;transition:border-color .15s,box-shadow .15s}
+input:focus,textarea:focus{outline:none;border-color:#C9A227!important;box-shadow:0 0 0 3px rgba(201,162,39,.18)}
+.stepbar div{height:5px;border-radius:3px;transition:background .2s}
+.view.on{animation:lfin .18s ease-out}
+@keyframes lfin{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.view.on{animation:none}}
 </style>
 </head>
 <body>
@@ -120,18 +135,19 @@ h2{font-size:15px;font-weight:700;color:#16294B}
   <h2 id="form-title">بيانات الوحدة — خطوة ١ من ٣</h2>
   <div class="err" id="form-err"></div>
   <div id="step1">
-    <div class="card"><span class="label">المساحة بالمتر المربع</span><input id="f-area" type="number" inputmode="numeric" placeholder="مثال: 120" style="direction:ltr;text-align:center;font-size:20px;font-weight:800"></div>
+    <div class="note" id="na-note" style="display:none;margin:0 0 10px">المشاريع دي بتتسعّر يدوي من المهندس بعد مراجعة التفاصيل، مفيش سعر تلقائي.</div>
+    <div class="card" id="c-area"><span class="label" id="l-area">المساحة بالمتر المربع</span><input id="f-area" type="number" inputmode="numeric" placeholder="مثال: 120" style="direction:ltr;text-align:center;font-size:20px;font-weight:800"></div>
     <div class="card"><span class="label">نوع الوحدة</span><div class="chips" data-field="unit_type"><div class="chip on">شقة</div><div class="chip">فيلا</div><div class="chip">دوبلكس</div><div class="chip">محل / مكتب</div><div class="chip">جامعة</div><div class="chip">جدارية</div><div class="chip">واجهة مبنى</div></div></div>
     <div class="card"><span class="label">المحافظة</span><div class="chips" data-field="governorate"><div class="chip on">القاهرة</div><div class="chip">الجيزة</div><div class="chip">العبور</div><div class="chip">الإسكندرية</div><div class="chip">المنيا</div></div></div>
-    <div class="card"><span class="label">منطقة الوحدة</span><input id="f-location" placeholder="مثال: التجمع الخامس"></div>
-    <div class="card"><span class="label">حالة الوحدة الحالية</span><div class="chips" data-field="unit_state"><div class="chip on">على الطوب الأحمر</div><div class="chip">نصف تشطيب</div><div class="chip">تجديد قديم</div></div></div>
+    <div class="card"><span class="label" id="l-loc">منطقة الوحدة</span><input id="f-location" placeholder="مثال: التجمع الخامس"></div>
+    <div class="card" id="c-walls" style="display:none"><span class="label">عدد الحيطان / الأسطح المطلوبة</span><input id="f-walls" type="number" inputmode="numeric" placeholder="مثال: 3" style="direction:ltr;text-align:center;font-size:18px;font-weight:800"><span class="label" style="margin-top:12px">مقاس كل حيط (الطول × الارتفاع بالمتر)</span><textarea id="f-dims" rows="4" placeholder="مثال:&#10;حيط ١: ٨ × ٣٫٥&#10;حيط ٢: ١٢ × ٤"></textarea></div><div class="card" id="c-state"><span class="label">حالة الوحدة الحالية</span><div class="chips" data-field="unit_state"><div class="chip on">على الطوب الأحمر</div><div class="chip">نصف تشطيب</div><div class="chip">تجديد قديم</div></div></div>
     <button class="btn btn-navy" onclick="history.back()">التالي</button>
   </div>
   <div id="step2" style="display:none">
-    <div class="card"><span class="label">مستوى التشطيب المطلوب</span><div class="chips" data-field="finish_level"><div class="chip">نص تشطيب</div><div class="chip on">سوبر لوكس</div><div class="chip">ألترا لوكس</div><div class="chip">مش متأكد</div></div></div>
-    <div class="card"><span class="label">عدد الغرف</span><div class="chips" data-field="rooms"><div class="chip">١</div><div class="chip">٢</div><div class="chip on">٣</div><div class="chip">٤+</div></div></div>
-    <div class="card"><span class="label">عدد الحمامات</span><div class="chips" data-field="baths"><div class="chip">١</div><div class="chip on">٢</div><div class="chip">٣+</div></div></div>
-    <div class="card"><span class="label">تفاصيل إضافية عن الوحدة (اختياري)</span><textarea id="f-notes" rows="3" placeholder="مثال: الدور التالت، فيه بلكونتين، عايز جبس بورد في الرسيبشن"></textarea></div>
+    <div class="card" id="c-finish"><span class="label">مستوى التشطيب المطلوب</span><div class="chips" data-field="finish_level"><div class="chip">نص تشطيب</div><div class="chip on">سوبر لوكس</div><div class="chip">ألترا لوكس</div><div class="chip">مش متأكد</div></div></div>
+    <div class="card" id="c-rooms"><span class="label">عدد الغرف</span><div class="chips" data-field="rooms"><div class="chip">١</div><div class="chip">٢</div><div class="chip on">٣</div><div class="chip">٤+</div></div></div>
+    <div class="card" id="c-baths"><span class="label">عدد الحمامات</span><div class="chips" data-field="baths"><div class="chip">١</div><div class="chip on">٢</div><div class="chip">٣+</div></div></div>
+    <div class="card"><span class="label" id="l-notes">تفاصيل إضافية عن الوحدة (اختياري)</span><textarea id="f-notes" rows="3" placeholder="مثال: الدور التالت، فيه بلكونتين، عايز جبس بورد في الرسيبشن"></textarea></div>
     <div style="display:flex;gap:8px"><button class="btn btn-ghost" style="flex:1" onclick="history.back()">رجوع</button><button class="btn btn-navy" style="flex:1" onclick="nextStep(3)">التالي</button></div>
   </div>
   <div id="step3" style="display:none">
@@ -264,10 +280,11 @@ var chosenService = '';
 var CUR_VIEW='v-owner-login',CUR_STEP=1;
 function showView(id){document.querySelectorAll('.view').forEach(function(v){v.classList.remove('on')});var el=document.getElementById(id);if(el)el.classList.add('on');window.scrollTo(0,0);}
 function go(id){CUR_VIEW=id;showView(id);try{history.pushState({v:id,s:CUR_STEP},'');}catch(e){}}
-function applyStep(n){[1,2,3].forEach(function(i){document.getElementById('step'+i).style.display=i===n?'':'none';document.getElementById('sb'+i).className=i<=n?'on':'';});document.getElementById('form-title').textContent=n===1?'بيانات الوحدة — خطوة ١ من ٣':(n===2?'تفاصيل التشطيب — خطوة ٢ من ٣':'بيانات التواصل — خطوة ٣ من ٣');}
+function applyStep(n){applyType();[1,2,3].forEach(function(i){document.getElementById('step'+i).style.display=i===n?'':'none';document.getElementById('sb'+i).className=i<=n?'on':'';});document.getElementById('form-title').textContent=n===1?'بيانات الوحدة — خطوة ١ من ٣':(n===2?'تفاصيل التشطيب — خطوة ٢ من ٣':'بيانات التواصل — خطوة ٣ من ٣');}
 function startRequest(name){chosenService=name;CUR_STEP=1;applyStep(1);go('v-form');}
 function nextStep(n){
-  if(n===2){var a=document.getElementById('f-area').value.trim();if(!a||+a<=0){showErr('form-err','اكتب مساحة الوحدة الأول');return;}if(!document.getElementById('f-location').value.trim()){showErr('form-err','اكتب منطقة الوحدة');return;}}
+  if(n===2){var a=document.getElementById('f-area').value.trim();if(!a||+a<=0){showErr('form-err','اكتب مساحة الوحدة الأول');return;}if(!document.getElementById('f-location').value.trim()){showErr('form-err','اكتب منطقة الوحدة');return;}
+    if((curType()==='جدارية'||curType()==='واجهة مبنى')){if(!(+document.getElementById('f-walls').value>0)||!document.getElementById('f-dims').value.trim()){showErr('form-err','اكتب عدد الحيطان ومقاس كل حيط');return;}}}
   if(n===3){}
   hideErr('form-err');
   applyStep(n);
@@ -278,9 +295,26 @@ try{history.replaceState({v:'v-owner-login',s:1},'');}catch(e){}
 
 document.querySelectorAll('.chips').forEach(function(g){g.addEventListener('click',function(e){if(e.target.classList.contains('chip')){g.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on')});e.target.classList.add('on');}});});
 function val(field){var c=document.querySelector('.chips[data-field="'+field+'"] .chip.on');return c?c.textContent.trim():'';}
+var NONAPT=['جامعة','جدارية','واجهة مبنى'];
+function curType(){return val('unit_type');}
+function isNonApt(){return NONAPT.indexOf(curType())>-1;}
+function applyType(){
+  var t=curType(),na=isNonApt(),wl=(t==='جدارية'||t==='واجهة مبنى');
+  var sh=function(id,on){var e=document.getElementById(id);if(e)e.style.display=on?'':'none';};
+  sh('c-state',!na);sh('c-finish',!na);sh('c-rooms',!na);sh('c-baths',!na);sh('c-walls',wl);
+  var la=document.getElementById('l-area'),fa=document.getElementById('f-area'),ll=document.getElementById('l-loc'),ln=document.getElementById('l-notes'),fn=document.getElementById('f-notes');
+  if(la)la.textContent=wl?'إجمالي مساحة الأسطح بالمتر المربع (تقريبي)':(na?'المساحة التقريبية بالمتر المربع':'المساحة بالمتر المربع');
+  if(ll)ll.textContent=na?'مكان المشروع':'منطقة الوحدة';
+  if(ln)ln.textContent=na?'اوصف المطلوب (فكرة التصميم، الخامات، المواعيد...)':'تفاصيل إضافية عن الوحدة (اختياري)';
+  if(fn)fn.placeholder=na?'مثال: جدارية داخل الجامعة على حيط الكافتيريا، عايزها خلال شهر':'مثال: الدور التالت، فيه بلكونتين، عايز جبس بورد في الرسيبشن';
+  if(fa)fa.placeholder=wl?'مثال: 60':'مثال: 120';
+  var n=document.getElementById('na-note');if(n)n.style.display=na?'':'none';
+}
+document.querySelectorAll('.chips[data-field="unit_type"]').forEach(function(g){g.addEventListener('click',function(){applyType();});});
 
 function showErr(id,m){var e=document.getElementById(id);e.textContent=m;e.style.display='block';}
 function hideErr(id){document.getElementById(id).style.display='none';}
+function buildNotes(){var n=document.getElementById('f-notes').value.trim();if(curType()==='جدارية'||curType()==='واجهة مبنى'){var w=document.getElementById('f-walls').value.trim(),d=document.getElementById('f-dims').value.trim();n='عدد الحيطان: '+w+(d?' | المقاسات: '+d.replace(/\n+/g,' ، '):'')+(n?' | '+n:'');}if(isNonApt())n='[مراجعة يدوية] '+n;return n;}
 function sendRequest(){
   var name=document.getElementById('f-name').value.trim(), phone=document.getElementById('f-phone').value.trim();
   if(!name){showErr('form-err','اكتب اسمك');return;}
@@ -289,15 +323,15 @@ function sendRequest(){
   var b=document.getElementById('btn-send');b.disabled=true;b.innerHTML='<span class="spin"></span> جاري الإرسال...';
   var data={action:'new_request',service:chosenService,name:name,phone:phone,
     area:document.getElementById('f-area').value.trim(),unit_type:val('unit_type'),governorate:val('governorate'),
-    location:document.getElementById('f-location').value.trim(),unit_state:val('unit_state'),
-    finish_level:val('finish_level'),rooms:val('rooms'),baths:val('baths'),notes:document.getElementById('f-notes').value.trim()};
+    location:document.getElementById('f-location').value.trim(),unit_state:isNonApt()?'-':val('unit_state'),
+    finish_level:isNonApt()?'تسعير يدوي':val('finish_level'),rooms:isNonApt()?'-':val('rooms'),baths:isNonApt()?'-':val('baths'),notes:buildNotes()};
   fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(data)}).then(function(r){return r.json()}).then(function(res){
     if(res&&res.ok){
       document.getElementById('req-id').textContent=res.id;
       if(res.token){TRACK_TOKEN=res.token;try{localStorage.setItem('lf_t',res.token);}catch(e){}
         var lc=document.getElementById('req-link-card');if(lc)lc.style.display='block';
         var le=document.getElementById('req-link');if(le)le.textContent=res.link||('https://leon-fusion-egypt.github.io/app/#t='+res.token);}
-      document.getElementById('req-summary').innerHTML=(chosenService?chosenService+' — ':'')+data.unit_type+' '+data.area+' م² — '+data.finish_level+' — '+data.governorate+' ('+data.location+')<br>'+data.rooms+' غرف، '+data.baths+' حمام — '+data.unit_state+'<br>الاسم: '+data.name;
+      document.getElementById('req-summary').textContent=(chosenService?chosenService+' — ':'')+data.unit_type+' '+data.area+' م² — '+data.governorate+' ('+data.location+')'+(isNonApt()?' — تسعير يدوي':' — '+data.finish_level+' — '+data.rooms+' غرف، '+data.baths+' حمام — '+data.unit_state)+' — الاسم: '+data.name;
       try{var h=JSON.parse(localStorage.getItem('lf_reqs')||'[]');h.push({id:res.id,phone:phone});localStorage.setItem('lf_reqs',JSON.stringify(h));}catch(e){}
       go('v-success');
     }else{showErr('form-err','حصلت مشكلة في الإرسال. جرب تاني أو كلمنا واتساب.');}
