@@ -3,7 +3,7 @@
   "short_name": "LF المهندس",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "/app/owner/",
+  "start_url": "/lf-owner/",
   "display": "standalone",
   "background_color": "#0f1d38",
   "theme_color": "#0f1d38",
@@ -31,9 +31,9 @@
       "purpose": "maskable"
     }
   ],
-  "id": "/app/owner/",
+  "id": "/lf-owner/",
   "description": "اطلب تسعيرة تشطيب وحدتك من المهندس مباشرة — Leon Fusion Design & Decor",
-  "scope": "/app/owner/",
+  "scope": "/lf-owner/",
   "orientation": "portrait",
   "categories": [
     "business",
