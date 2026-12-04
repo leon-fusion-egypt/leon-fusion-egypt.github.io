@@ -1,4 +1,4 @@
-const CACHE = 'lf-v7';
+const CACHE = 'lf-v8';
 const ASSETS = ['./','./index.html','./manifest.webmanifest','./icon.png','./icon-192.png','./icon-512.png','./icon-maskable-192.png','./icon-maskable-512.png'];
 
 self.addEventListener('install', e => {
